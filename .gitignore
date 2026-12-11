@@ -1,0 +1,23 @@
+# Prompt / notes files
+*.md
+
+# Raw source photos (the site uses the compressed copies in img/)
+assets/
+
+# Local shortcuts
+*.lnk
+
+# Secrets / environment
+.env*
+
+# Dependencies
+node_modules/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Vercel local folder
+.vercel/
