@@ -11,7 +11,6 @@ const DUPLICATE_WINDOW_MS = 10 * 60 * 1000; // block same phone for 10 minutes
 /* ============================================================ */
 
 const SHEET_READY = /^https:\/\/script\.google\.com\//.test(SHEET_URL);
-const PIXEL_READY = /^\d{6,}$/.test(PIXEL_ID);
 const STORAGE_RECENT = 'tp_recent_orders';
 const STORAGE_LAST = 'tp_last_order';
 
@@ -19,20 +18,14 @@ const STORAGE_LAST = 'tp_last_order';
 !function (f, b, e, v, n, t, s) {
   if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
   if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
-  if (!PIXEL_READY) return; // keep the stub so fbq() calls are harmless until the ID is set
   t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
 }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
 
-if (PIXEL_READY) {
-  fbq('init', PIXEL_ID);
-  fbq('track', 'PageView');
-} else {
-  console.warn('[Pixel] PIXEL_ID is not set in script.js – tracking is disabled.');
-}
+fbq('init', PIXEL_ID);
+fbq('track', 'PageView');
 
 function track(event, params) {
-  if (PIXEL_READY) fbq('track', event, params);
-  else console.info('[Pixel – not sent]', event, params || '');
+  fbq('track', event, params);
 }
 
 /* ---------- Helpers ---------- */
@@ -56,7 +49,6 @@ function saveRecent(phone) {
 function showConfigWarning() {
   const missing = [];
   if (!SHEET_READY) missing.push('SHEET_URL (orders are NOT saved – submissions are simulated)');
-  if (!PIXEL_READY) missing.push('PIXEL_ID');
   if (!missing.length) return;
   const bar = document.createElement('div');
   bar.className = 'config-warning';
